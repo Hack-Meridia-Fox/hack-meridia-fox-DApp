@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+
+    <!-- Background deep navy -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0D1829"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </radialGradient>
+
+    <!-- Fox body: warm amber → burnt orange -->
+    <linearGradient id="foxMain" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+
+    <!-- Fox muzzle: lighter cream -->
+    <radialGradient id="muzzleGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </radialGradient>
+
+    <!-- Inner ear: deep pink -->
+    <linearGradient id="earInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+
+    <!-- Eye iris: teal glow -->
+    <radialGradient id="eyeGrad" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="60%" stop-color="#00C9A7"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </radialGradient>
+
+    <!-- Outer ring gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00C9A7"/>
+      <stop offset="40%" stop-color="#0EA5E9"/>
+      <stop offset="80%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Soft glow filter for fox -->
+    <filter id="foxGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Stronger glow for eyes -->
+    <filter id="eyeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Subtle drop shadow -->
+    <filter id="shadow" x="-10%" y="-5%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+
+    <!-- Text path: arc along bottom of circle -->
+    <path id="bottomArc" d="M 30,120 A 90,90 0 0,0 210,120"/>
+
+  </defs>
+
+  <!-- ── Outer background circle ───────────────────────────────────────────── -->
+  <circle cx="120" cy="120" r="116" fill="url(#bgGrad)"/>
+
+  <!-- ── Decorative outer ring ─────────────────────────────────────────────── -->
+  <circle cx="120" cy="120" r="113" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.55" fill="none"/>
+  <!-- Inner thin ring -->
+  <circle cx="120" cy="120" r="107" stroke="url(#ringGrad)" stroke-width="0.6" opacity="0.2" fill="none"/>
+
+  <!-- ── Fox ears ───────────────────────────────────────────────────────────── -->
+  <!-- Left ear outer -->
+  <path d="M 62,96 L 46,38 L 92,72 Z" fill="url(#foxMain)" filter="url(#foxGlow)"/>
+  <!-- Left ear inner -->
+  <path d="M 65,90 L 54,52 L 84,74 Z" fill="url(#earInner)" opacity="0.85"/>
+
+  <!-- Right ear outer -->
+  <path d="M 178,96 L 194,38 L 148,72 Z" fill="url(#foxMain)" filter="url(#foxGlow)"/>
+  <!-- Right ear inner -->
+  <path d="M 175,90 L 186,52 L 156,74 Z" fill="url(#earInner)" opacity="0.85"/>
+
+  <!-- ── Fox head (main shape) ──────────────────────────────────────────────── -->
+  <!-- Wide rounded head -->
+  <ellipse cx="120" cy="116" rx="58" ry="52" fill="url(#foxMain)" filter="url(#shadow)"/>
+
+  <!-- ── Forehead marking (white blaze) ────────────────────────────────────── -->
+  <ellipse cx="120" cy="96" rx="14" ry="18" fill="#FEF9EE" opacity="0.18"/>
+
+  <!-- ── Muzzle / snout ─────────────────────────────────────────────────────── -->
+  <!-- Muzzle base: wide rounded rectangle -->
+  <rect x="93" y="124" width="54" height="34" rx="20" ry="20" fill="url(#muzzleGrad)"/>
+  <!-- Muzzle center line -->
+  <line x1="120" y1="132" x2="120" y2="152" stroke="#F97316" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- ── Nose ───────────────────────────────────────────────────────────────── -->
+  <!-- Nose bridge -->
+  <ellipse cx="120" cy="129" rx="9" ry="6.5" fill="#1C0A00"/>
+  <!-- Nose highlight -->
+  <ellipse cx="117" cy="127" rx="3" ry="2" fill="#fff" opacity="0.25"/>
+
+  <!-- ── Eyes ───────────────────────────────────────────────────────────────── -->
+  <!-- Eye whites -->
+  <ellipse cx="97" cy="109" rx="11" ry="12" fill="#fff" opacity="0.92"/>
+  <ellipse cx="143" cy="109" rx="11" ry="12" fill="#fff" opacity="0.92"/>
+
+  <!-- Iris teal -->
+  <ellipse cx="97" cy="110" rx="8" ry="9" fill="url(#eyeGrad)" filter="url(#eyeGlow)"/>
+  <ellipse cx="143" cy="110" rx="8" ry="9" fill="url(#eyeGrad)" filter="url(#eyeGlow)"/>
+
+  <!-- Pupils -->
+  <ellipse cx="97" cy="111" rx="4.5" ry="5.5" fill="#051410"/>
+  <ellipse cx="143" cy="111" rx="4.5" ry="5.5" fill="#051410"/>
+
+  <!-- Eye shine top-left -->
+  <circle cx="94" cy="107" r="2.2" fill="#fff" opacity="0.9"/>
+  <circle cx="140" cy="107" r="2.2" fill="#fff" opacity="0.9"/>
+  <!-- Small secondary shine -->
+  <circle cx="100" cy="114" r="1" fill="#fff" opacity="0.45"/>
+  <circle cx="146" cy="114" r="1" fill="#fff" opacity="0.45"/>
+
+  <!-- Teal eye rim glow -->
+  <ellipse cx="97" cy="110" rx="9.5" ry="10.5" fill="none" stroke="#00C9A7" stroke-width="1" opacity="0.5"/>
+  <ellipse cx="143" cy="110" rx="9.5" ry="10.5" fill="none" stroke="#00C9A7" stroke-width="1" opacity="0.5"/>
+
+  <!-- ── Eyebrows (bold, expressive) ───────────────────────────────────────── -->
+  <path d="M 87,98 Q 97,93 107,97" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M 133,97 Q 143,93 153,98" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+  <!-- ── Cheek tufts / markings ─────────────────────────────────────────────── -->
+  <!-- Left cheek stripes -->
+  <line x1="72" y1="120" x2="89" y2="124" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+  <line x1="70" y1="128" x2="87" y2="130" stroke="#FEF3C7" stroke-width="1.5" stroke-linecap="round" opacity="0.38"/>
+  <line x1="71" y1="135" x2="87" y2="136" stroke="#FEF3C7" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+  <!-- Right cheek stripes -->
+  <line x1="168" y1="120" x2="151" y2="124" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+  <line x1="170" y1="128" x2="153" y2="130" stroke="#FEF3C7" stroke-width="1.5" stroke-linecap="round" opacity="0.38"/>
+  <line x1="169" y1="135" x2="153" y2="136" stroke="#FEF3C7" stroke-width="1.2" stroke-linecap="round" opacity="0.25"/>
+
+  <!-- ── Smile / mouth curve ────────────────────────────────────────────────── -->
+  <path d="M 112,150 Q 120,156 128,150" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- ── "MERIDIA-FOX" text along bottom arc ───────────────────────────────── -->
+  <text font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="800" fill="url(#ringGrad)" letter-spacing="3.5" text-anchor="middle">
+    <textPath href="#bottomArc" startOffset="50%">MERIDIA-FOX</textPath>
+  </text>
+
+  <!-- ── Small teal dots flanking the text ─────────────────────────────────── -->
+  <circle cx="35" cy="122" r="2.5" fill="#00C9A7" opacity="0.7"/>
+  <circle cx="205" cy="122" r="2.5" fill="#F59E0B" opacity="0.7"/>
+
+</svg>
